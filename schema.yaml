@@ -1,0 +1,31 @@
+# MD&A Extraction Schema
+# This template defines the structured data to extract from financial documents
+
+metadata:
+  company_name: string  # Full company name
+  ticker: string        # Stock ticker symbol (if available)
+  document_type: string # "10-K" | "Annual Report" | "DRHP"
+  period: string        # e.g., "FY2024", "Q4 2023"
+  sector: string        # Industry/sector classification
+
+business_summary:
+  model: string         # One paragraph description of business model
+  segments: list        # List of business segments/divisions
+  moat: string          # Competitive advantages and what gives them an edge
+
+insights:
+  # Each insight is a structured observation
+  - insight: string           # The observation or finding
+    category: string          # strategy | competitive | risk | opportunity | market_trend | operational
+    source_quote: string      # Brief supporting quote from document
+
+data_points:
+  # Key facts and figures worth remembering
+  - fact: string              # The data point or fact
+    context: string           # Context/explanation
+
+management_tone:
+  overall: string             # confident | cautious | defensive | neutral
+  notable_framing: string     # Any interesting language or spin
+
+themes: list                  # List of tags for cross-document querying

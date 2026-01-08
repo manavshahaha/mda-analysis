@@ -1,0 +1,116 @@
+# MD&A Extraction Schema v2
+# Critical analysis template for financial documents
+
+metadata:
+  company_name: string          # Full legal company name
+  ticker: string                # Stock ticker symbol (if available)
+  document_type: string         # "10-K" | "Annual Report" | "DRHP" | "Quarterly"
+  period: string                # e.g., "FY2024", "Q2 FY2024"
+  sector: string                # Industry/sector classification
+  date_processed: timestamp     # When document was processed
+
+business_explanation:
+  what_they_do: |
+    2-3 paragraphs explaining what this company actually does to make money.
+    Not corporate jargon. Explain it like you're telling a smart friend.
+    Focus on the actual business model, not marketing language.
+  revenue_model: string         # How exactly do they make money? Who pays them, for what?
+  unit_economics: string        # If discernible - what does one transaction/customer/unit look like
+
+value_chain_analysis:
+  position: string              # Where in the industry value chain does this company sit
+  upstream: |
+    Who/what is upstream (suppliers, inputs, dependencies)?
+    What power do suppliers have over this company?
+  downstream: |
+    Who/what is downstream (customers, distributors, end users)?
+    What power do buyers have? Are they concentrated or fragmented?
+  adjacent_opportunities: |
+    What are potential areas to expand based on current position?
+    Any vertical integration possibilities?
+  source: string                # "document" | "inferred" | "web_search" - flag where this info came from
+
+business_metrics:
+  current_period:
+    revenue: number             # Actual number
+    revenue_unit: string        # "Cr INR" | "Mn USD" | etc
+    gross_margin: number        # Percentage
+    operating_margin: number    # Percentage
+    net_margin: number          # Percentage
+    roce: number                # Percentage - Return on Capital Employed
+    debt_to_equity: number      # Ratio
+    any_other_notable: {}       # Other important metrics mentioned
+  historical:                   # Last 2-3 years if available
+    - period: string            # "FY2023"
+      revenue: number
+      gross_margin: number
+      operating_margin: number
+      roce: number
+  trajectory: |
+    2-3 sentences on what the numbers tell us.
+    Are they improving? Deteriorating? Why?
+
+risks:
+  top_three:                    # The THREE most serious risks, ranked
+    - risk: string              # Description of the risk
+      severity: string          # "critical" | "high" | "medium" | "low"
+      likelihood: string        # "high" | "medium" | "low"
+      management_response: string  # What are they doing about it (if mentioned)
+      my_take: string           # Critical assessment - is management's response adequate?
+  regulatory: string            # Any regulatory/compliance risks worth noting
+  concentration: string         # Customer/supplier/geographic concentration risks
+
+competition:
+  main_competitors:
+    - name: string              # Competitor name
+      brief: string             # One line on who they are
+      source: string            # "document" | "web_search"
+  comparison_table:
+    metrics: list               # List of comparison dimensions (scale, margins, geography, etc.)
+    company_vs_competitors: |
+      Structured comparison on: scale, margins, growth rate,
+      geographic presence, product breadth, moat strength.
+      Be specific with numbers where possible.
+  competitive_position: |
+    Where does this company stand vs peers?
+    What's their right to win? Do they have a real advantage?
+
+wise_investor_evaluation:
+  munger_lens: |
+    What would Charlie Munger say about this business?
+    - Is this a business a smart person could understand?
+    - Does it have durable competitive advantages?
+    - Is management honest and competent (based on how they write)?
+    - What are the key variables that matter?
+    - What's the margin of safety here?
+  taleb_lens: |
+    What would Nassim Taleb flag?
+    - Where is this business fragile?
+    - What are the hidden risks not in the "risk factors"?
+    - Does this business benefit from volatility or get hurt by it?
+    - Any signs of naive forecasting or overconfidence?
+    - What could cause a catastrophic outcome?
+  buffett_lens: |
+    Buffett's key questions:
+    - Is this a business with pricing power?
+    - Could a competitor with unlimited capital replicate this?
+    - Is the moat widening or narrowing?
+    - Would you be comfortable owning this for 10 years?
+    - How good is management at capital allocation?
+  overall_quality: string       # "A" | "B" | "C" | "D" | "F"
+  one_line_verdict: string      # Brutally honest one-sentence assessment
+
+management_quality_signals:
+  transparency: string          # "high" | "medium" | "low" | "evasive"
+  specificity: |
+    Do they give real numbers and concrete plans,
+    or hide behind vague language and aspirations?
+  consistency: |
+    Do their claims match the numbers shown?
+    Are there internal contradictions?
+  red_flags: list               # List any concerning patterns in how they communicate
+  green_flags: list             # List any positive signals that build trust
+
+key_quotes:
+  - quote: string               # Exact quote from document
+    why_notable: string         # Why this matters - what does it reveal?
